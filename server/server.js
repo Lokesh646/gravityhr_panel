@@ -1,9 +1,22 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const mongoose = require('mongoose');
+require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/gravityhr';
+
+// MongoDB Connection
+mongoose.connect(MONGODB_URI)
+    .then(() => console.log('Connected to MongoDB'))
+    .catch(err => console.error('MongoDB connection error:', err));
+
+// Models
+const Employee = require('./models/Employee');
+const Attendance = require('./models/Attendance');
+const Leave = require('./models/Leave');
 
 // Middleware
 app.use(cors());
@@ -43,7 +56,7 @@ app.post('/api/upload-biometric', (req, res, next) => {
         }
         next();
     });
-}, (req, res) => {
+}, async (req, res) => {
     try {
         // Multi-Client Isolation: Infer client_id from request
         const clientId = req.body.client_id || req.body.companyId || 'default_client';
@@ -82,38 +95,79 @@ app.post('/api/upload-biometric', (req, res, next) => {
         // 6. Error Handling: fs.writeFileSync throws error on failure, caught in catch block
         fs.writeFileSync(filePath, req.file.buffer);
 
-        // 5. File Path Tracking: Store uploaded file path in mock database
-        const dbPath = path.join(__dirname, 'db.json');
-        let db = [];
-        if (fs.existsSync(dbPath)) {
-            const dbData = fs.readFileSync(dbPath, 'utf-8');
-            if (dbData) db = JSON.parse(dbData);
-        }
+        // 5. MongoDB Tracking: Store uploaded file path/metadata in MongoDB
+        const attendanceRecord = new Attendance({
+            empId: req.body.empId || 'system',
+            name: req.body.employeeName || 'Unknown',
+            login: new Date(), // This might be parsed from the file elsewhere, but for now we track the upload event
+            clientId: clientId,
+            fileMetadata: {
+                originalName: req.file.originalname,
+                fileName: finalFileName,
+                path: filePath,
+                size: req.file.size
+            }
+        });
 
-        const fileRecord = {
-            id: Date.now().toString(),
-            clientId,
-            originalName: req.file.originalname,
-            fileName: finalFileName,
-            mimeType: req.file.mimetype,
-            size: req.file.size,
-            path: filePath,
-            uploadedAt: new Date().toISOString()
-        };
-
-        db.push(fileRecord);
-        fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+        await attendanceRecord.save();
 
         res.json({ 
             success: true, 
-            message: 'File uploaded successfully', 
+            message: 'File uploaded and record saved to MongoDB', 
             path: `/data/${clientId}/${finalFileName}`,
-            fileId: fileRecord.id
+            recordId: attendanceRecord._id
         });
     } catch (error) {
         console.error('Upload Error:', error);
-        // Prevent data processing if storage unsuccessful (handled by status 500)
         res.status(500).json({ error: 'Internal Server Error: Failed to process and store the file.' });
+    }
+});
+
+// New API Routes for MongoDB
+app.get('/api/attendance', async (req, res) => {
+    try {
+        const attendance = await Attendance.find().sort({ login: -1 }).limit(100);
+        res.json(attendance);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+app.get('/api/employees', async (req, res) => {
+    try {
+        const employees = await Employee.find();
+        res.json(employees);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+app.post('/api/employees', async (req, res) => {
+    try {
+        const employee = new Employee(req.body);
+        await employee.save();
+        res.json(employee);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+});
+
+app.get('/api/leaves', async (req, res) => {
+    try {
+        const leaves = await Leave.find().sort({ requestedAt: -1 });
+        res.json(leaves);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+app.post('/api/leaves', async (req, res) => {
+    try {
+        const leave = new Leave(req.body);
+        await leave.save();
+        res.json(leave);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
     }
 });
 // Basic API route
