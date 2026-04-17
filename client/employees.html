@@ -59,38 +59,35 @@
           <h2>Employees</h2>
           <p>Manage your workforce</p>
         </div>
-        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 2rem;">
-          <a href="dashboard.html" class="btn-secondary btn-sm" style="text-decoration: none;">
+        <div class="header-actions" style="display: flex; gap: 0.75rem; align-items: center; flex: 1; justify-content: flex-end; margin-bottom: 2rem;">
+          <a href="dashboard.html" class="btn-secondary btn-sm" style="text-decoration: none; white-space: nowrap;">
             <i class="fa-solid fa-house"></i> Back to Dashboard
           </a>
 
-          <div class="search-container" style="position: relative; flex: 1; min-width: 250px;">
+          <div class="search-container" style="position: relative; flex: 1; min-width: 200px; max-width: 350px;">
             <i class="fa-solid fa-magnifying-glass"
               style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-dim); pointer-events: none;"></i>
             <input type="text" id="employeeSearch" placeholder="Search by name or ID..."
               style="width: 100%; padding: 0.6rem 1rem 0.6rem 2.8rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: var(--text-main); font-size: 0.9rem; outline: none; transition: all 0.3s ease;">
           </div>
 
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
-            <select id="roleFilter" class="btn-secondary btn-sm"
-              style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text-main); outline: none;">
-              <option value="">All Roles</option>
-              <option value="Admin">Admin</option>
-              <option value="Manager">Manager</option>
-              <option value="HR">HR</option>
-              <option value="Team Leader">Team Leader</option>
-              <option value="Employee">Employee</option>
-              <option value="Video Analyst">Video Analyst</option>
-              <option value="Quality Controller">Quality Controller</option>
-              <option value="IT Team">IT Team</option>
-            </select>
+          <!-- Mobile Sort Control -->
+          <select id="roleFilter" class="btn-secondary btn-sm"
+            style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text-main); outline: none; height: 38px;">
+            <option value="">All Roles</option>
+            <option value="Admin">Admin</option>
+            <option value="Manager">Manager</option>
+            <option value="HR">HR</option>
+            <option value="Team Leader">Team Leader</option>
+            <option value="Employee">Employee</option>
+            <option value="Video Analyst">Video Analyst</option>
+            <option value="Quality Controller">Quality Controller</option>
+            <option value="IT Team">IT Team</option>
+          </select>
 
-
-
-            <button id="exportBtn" class="btn-secondary btn-sm"><i class="fa-solid fa-file-export"></i> Export</button>
-            <button id="importBtn" class="btn-secondary btn-sm"><i class="fa-solid fa-file-import"></i> Import</button>
-            <button id="addEmployeeBtn" class="btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add New</button>
-          </div>
+          <button id="exportBtn" class="btn-secondary btn-sm"><i class="fa-solid fa-file-export"></i> Export</button>
+          <button id="importBtn" class="btn-secondary btn-sm"><i class="fa-solid fa-file-import"></i> Import</button>
+          <button id="addEmployeeBtn" class="btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add New</button>
         </div>
       </header>
 
@@ -106,9 +103,9 @@
           <table class="data-table" id="employeeTable">
             <thead>
               <tr>
-                <th onclick="handleHeaderSort('id')" style="cursor: pointer;">ID <i class="fa-solid fa-sort"
-                    style="margin-left: 5px; color: var(--text-dim);"></i></th>
                 <th onclick="handleHeaderSort('name')" style="cursor: pointer;">Name <i class="fa-solid fa-sort"
+                    style="margin-left: 5px; color: var(--text-dim);"></i></th>
+                <th onclick="handleHeaderSort('id')" style="cursor: pointer;">ID <i class="fa-solid fa-sort"
                     style="margin-left: 5px; color: var(--text-dim);"></i></th>
                 <th onclick="handleHeaderSort('role')" style="cursor: pointer;">Designation <i class="fa-solid fa-sort"
                     style="margin-left: 5px; color: var(--text-dim);"></i></th>
@@ -132,8 +129,8 @@
           <table class="data-table" id="pastEmployeeTable">
             <thead>
               <tr>
-                <th>ID</th>
                 <th>Name</th>
+                <th>ID</th>
                 <th>Designation</th>
                 <th>Date of Joining</th>
                 <th>Education</th>
@@ -332,7 +329,7 @@
   <script src="js/data.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/render-logic.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
   <script src="js/mobile-nav.js"></script>
 </body>
 

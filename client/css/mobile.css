@@ -1,154 +1,682 @@
-/* --- MOBILE RESPONSIVENESS --- */
-@media (max-width: 768px) {
+/* --- MOBILE FIRST RESPONSIVE REDESIGN --- */
 
-    /* Layout Adjustments */
-    .app-layout {
-        flex-direction: column;
+/* Base overrides for mobile first */
+:root {
+    --nav-bar-height: 70px;
+}
+
+@media (max-width: 1023px) {
+
+/* Base Mobile Overrides & Typography */
+html {
+    font-size: 14px; /* Slightly larger base font on mobile */
+}
+
+.table-container {
+    overflow-x: hidden; /* Avoid horizontal scrolling */
+}
+
+/* Stacking for grid/flex items */
+.input-grid-3, .content-grid, .summary-filters, .chart-grid, .charts-grid, .attendance-grid, .mobile-grid-2, .attendance-container {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important; /* 8px system */
+}
+
+/* Form sections & Controls */
+.form-section > div {
+    flex-direction: column;
+    gap: 16px !important;
+}
+
+/* Chart Controls (Single line enforcement on mobile) */
+.chart-controls {
+    flex-wrap: nowrap !important;
+    width: 100%;
+    gap: 6px !important;
+}
+.chart-controls > div {
+    flex-wrap: nowrap !important;
+    width: 100%;
+    gap: 6px !important;
+}
+.chart-controls label, 
+.chart-controls span,
+.chart-controls > span {
+    flex: 0 0 auto !important;
+    font-size: 0.75rem !important;
+    white-space: nowrap;
+}
+.chart-controls select,
+.chart-controls input[type="month"] {
+    flex: 1; /* Squish horizontally */
+    min-width: 0 !important; /* Allow overriding of any hard limits */
+    width: auto !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+.chart-controls button {
+    flex: 0 0 auto !important;
+    width: auto !important; /* Kill the 100% button stretching */
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    white-space: nowrap;
+}
+.profile-upload-container {
+    width: 100%;
+}
+
+.section-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+    margin-bottom: 24px;
+    margin-top: 24px;
+}
+.section-header > div:last-child {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+.mobile-stack-header {
+    flex-direction: column !important;
+    gap: 12px !important;
+    align-items: stretch !important;
+}
+
+/* User Profile - Back Nav overrides */
+.back-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100%;
+}
+.back-nav button.btn-secondary {
+    width: auto !important; /* Cancel 100% full stretch limit */
+    flex: 0 0 auto !important;
+    padding: 10px 16px !important;
+    justify-content: flex-start !important; /* Align left */
+}
+.back-nav button.btn-logout {
+    width: auto !important;
+    flex: 0 0 auto !important;
+}
+
+.search-container {
+    width: 100% !important;
+}
+
+/* Mobile Action Group (Employees & Reports page single-line buttons) */
+.section-header .mobile-action-group, 
+.mobile-action-group {
+    display: flex !important;
+    flex-direction: row !important; /* Force single line horizontal */
+    flex-wrap: nowrap !important; /* Strictly no wrapping for these specific header groups */
+    gap: 8px !important;
+    width: 100% !important;
+}
+.mobile-action-group select {
+    width: 100% !important;
+    margin-bottom: 8px;
+}
+.mobile-action-group button, 
+.mobile-action-group a.btn-secondary, 
+.mobile-action-group a.btn-primary,
+.mobile-action-group .btn-secondary,
+.mobile-action-group .btn-primary {
+    flex: 1 !important; /* Buttons share the row horizontally */
+    width: auto !important; /* Override the 100% width lock */
+    padding: 10px 4px !important;
+    font-size: 0.8rem !important;
+    white-space: nowrap !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+
+/* Chart Overflow Fixes */
+#chartContainer {
+    padding: 16px !important; /* Eliminate excessive padding squeezing charts */
+}
+.charts-grid {
+    gap: 32px !important;
+}
+.bar-chart-container, 
+.doughnut-chart-container {
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+.doughnut-chart-container > div {
+    width: 100% !important;
+    max-width: 280px !important; /* Slightly larger for visibility */
+    height: auto !important;
+    aspect-ratio: 1;
+    position: relative !important;
+}
+canvas {
+    max-width: 100% !important;
+}
+
+/* Buttons full width on mobile */
+button:not(.close-modal, .tab-btn, .mode-icon-btn, .calendar-nav-btn), .btn-primary, .btn-secondary, a.btn-primary, a.btn-secondary {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center !important;
+    padding: 12px 16px; /* Touch friendly */
+    border-radius: 8px; /* Consistent radius */
+}
+
+/* General Tabs Layout (Fit to single screen) */
+.tabs-container, .tab-nav-simple {
+    display: flex !important;
+    width: 100% !important;
+    overflow-x: auto !important; 
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    padding-bottom: 8px !important; /* Space for scrollbar */
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+.tab-btn, .tab-btn-nav {
+    flex: 0 0 calc(33.33% - 12px) !important; /* Force 3 items per screen with partial visibility of next */
+    text-align: center !important;
+    padding: 10px 4px !important; 
+    font-size: 0.75rem !important;
+    white-space: normal !important; /* Allow text to wrap if needed */
+    min-width: 0 !important; 
+    scroll-snap-align: start;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+.tab-btn i, .tab-btn-nav i {
+    font-size: 1rem !important;
+}
+
+/* Ensure a neat scrollbar indicator for tabs on mobile */
+.tabs-container::-webkit-scrollbar, 
+.tab-nav-simple::-webkit-scrollbar {
+    height: 4px;
+}
+.tabs-container::-webkit-scrollbar-thumb, 
+.tab-nav-simple::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+/* Timer Specific Overrides */
+.timer-input-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 16px;
+}
+.timer-field {
+    min-width: 100%;
+}
+.timer-actions {
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+}
+.timer-btn.start, .timer-btn.stop {
+    width: 100%;
+    height: 64px; /* Large center button */
+    font-size: 1.5rem;
+    border-radius: 32px;
+}
+
+/* Bottom Nav Bar - Mobile Only */
+.bottom-nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: var(--nav-bar-height);
+    background: rgba(15, 23, 42, 0.85); /* Glassmorphism */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 999;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+[data-theme="light"] .bottom-nav-bar {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: 100%;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.75rem;
+    gap: 4px;
+    transition: color 0.3s ease;
+}
+
+.bottom-nav-item i {
+    font-size: 1.25rem;
+    margin-bottom: 2px;
+}
+
+.bottom-nav-item.active,
+.bottom-nav-item:active {
+    color: var(--primary-color);
+}
+
+.bottom-nav-item.active i {
+    transform: scale(1.1);
+}
+
+/* Main Content Adjustment for Bottom Nav & Top Hamburger Menu */
+.main-content, .attendance-container, .timer-container, .leave-container {
+    margin-left: 0 !important;
+    padding-top: 72px !important; /* Provide ample clearance for the fixed hamburger menu at top: 16px */
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    padding-bottom: calc(var(--nav-bar-height) + 24px) !important; /* Space for bottom nav */
+    width: 100% !important;
+}
+
+/* Drawer Menu (Sidebar) on Mobile */
+.sidebar {
+    transform: translateX(-100%);
+    width: 280px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1001 !important;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    background: var(--sidebar-bg); /* Use base var */
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 24px 16px;
+}
+
+.sidebar.mobile-open {
+    transform: translateX(0);
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Mobile Menu Hamburger Button */
+#mobileMenuBtn {
+    display: flex !important;
+    position: fixed;
+    top: 16px;
+    right: 16px; /* Moving to right for better thumb reach, or left if preferred */
+    left: auto;
+    z-index: 9999 !important;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    justify-content: center;
+    align-items: center;
+    font-size: 1.25rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    cursor: pointer;
+    padding: 0; /* Override button padding */
+}
+
+/* Mobile Sort Controls - Hidden on Desktop */
+.mobile-sort-container {
+    display: none !important;
+}
+
+/* Table to Card Layout */
+.data-table, .data-table tbody {
+    display: block;
+    width: 100%;
+}
+
+.data-table thead {
+    display: none; /* Hide headers on mobile */
+}
+
+.data-table tr {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--glass-shadow);
+}
+
+.data-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    text-align: right;
+    border-bottom: 1px dashed rgba(128, 128, 128, 0.2);
+    font-size: 0.95rem;
+    gap: 16px;
+}
+
+.data-table td:last-child {
+    border-bottom: none;
+}
+
+/* Injecting Data Labels */
+.data-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text-dim);
+    text-align: left;
+    flex-basis: 40%;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+    /* Refined Table to Card */
+    .data-table tr {
+        border-left: 4px solid var(--primary-color) !important;
+        margin-bottom: 24px !important;
+        padding: 0 !important;
+        overflow: hidden;
     }
 
-    /* Sidebar - Hidden by default on mobile */
-    .sidebar {
-        transform: translateX(-100%);
-        width: 280px;
-        /* Slightly wider for better touch targets */
-        height: 100vh;
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 1001 !important;
-        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.5);
-        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* Active class to show sidebar */
-    .sidebar.mobile-open {
-        transform: translateX(0);
-    }
-
-    /* Main Content - Full width */
-    .main-content {
-        margin-left: 0 !important;
-        /* Override the desktop margin */
-        padding: 1.5rem;
-        width: 100%;
-    }
-
-    /* Header adjustments */
-    .section-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-        margin-top: 3rem;
-        /* Space for hamburger */
-    }
-
-    .section-header>div {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        /* Stack title and welcome */
-    }
-
-    .section-header h1 {
-        font-size: 1.75rem;
-    }
-
-    /* Stats Grid - Single Column */
-    #statsGrid {
-        grid-template-columns: 1fr !important;
-    }
-
-    /* Tables - Horizontal Scroll */
-    .table-container {
-        overflow-x: auto;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.02);
-    }
-
-    .data-table th,
     .data-table td {
-        padding: 0.75rem 1rem;
-        white-space: nowrap;
-        /* Prevent wrapping for cleaner table look */
-    }
-
-    /* Cards */
-    .glass-panel {
-        padding: 1.5rem;
-        /* Reduce padding */
-    }
-
-    /* Charts */
-    #chartContainer>div {
-        grid-template-columns: 1fr !important;
-    }
-
-    #chartContainer canvas {
-        height: 250px !important;
-    }
-
-    /* Modals */
-    .modal-content {
-        width: 95% !important;
-        margin: 1rem;
-        max-height: 85vh;
-    }
-
-    .input-grid-3 {
-        grid-template-columns: 1fr;
-        /* Stack inputs */
-    }
-
-    .content-grid {
-        grid-template-columns: 1fr;
-        /* Stack payout form */
-    }
-
-    /* Mobile Menu Button */
-    #mobileMenuBtn {
-        display: flex !important;
-        /* Show on mobile */
-        position: fixed;
-        top: 1rem;
-        left: 1rem;
-        z-index: 900;
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        background: var(--card-bg);
-        border: 1px solid var(--glass-border);
-        color: var(--text-main);
-        justify-content: center;
+        padding: 12px 16px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        display: flex;
+        justify-content: space-between;
         align-items: center;
-        font-size: 1.25rem;
-        backdrop-filter: blur(10px);
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        cursor: pointer;
+        background: transparent;
     }
 
-    /* Overlay for mobile sidebar */
-    .sidebar-overlay {
-        display: none;
+    /* Treat the FIRST cell (usually Name/ID) as a Headline Header */
+    .data-table td:first-child {
+        background: rgba(255, 255, 255, 0.05) !important;
+        font-weight: 700 !important;
+        font-size: 1.1rem !important;
+        color: var(--primary-color) !important;
+        justify-content: center !important;
+        padding: 16px !important;
+        border-bottom: 2px solid var(--glass-border) !important;
+    }
+
+    .data-table td:first-child::before {
+        display: none !important;
+    }
+
+    .data-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-dim);
+        text-align: left;
+        flex-basis: 40%;
+        flex-shrink: 0;
+        text-transform: uppercase;
+        font-size: 0.7rem !important;
+        letter-spacing: 1px;
+        opacity: 0.8;
+    }
+
+    .data-table td:last-child {
+        border-bottom: none !important;
+        justify-content: center !important;
+        gap: 12px !important;
+        padding: 16px !important;
+    }
+    .data-table td:last-child::before {
+        display: none !important;
+    }
+
+/* Mobile Sort Container functionality */
+.mobile-sort-container {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 4px 12px;
+    flex: 1;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.mobile-sort-container .sort-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.mobile-sort-container i {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+}
+
+.mobile-sort-container select {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 500;
+    outline: none;
+    width: 100%;
+    cursor: pointer;
+    padding: 4px 0;
+}
+
+.btn-icon-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 0 !important;
+}
+
+.btn-icon-circle:active {
+    transform: scale(0.9);
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Charts & Modals in mobile */
+#chartContainer canvas {
+    height: 280px !important; /* Slightly taller charts for better data visibility */
+}
+
+.modal-content {
+    width: 95% !important;
+    margin: 16px;
+    max-height: 85vh;
+    padding: 16px !important;
+}
+
+.modal-header {
+    padding: 16px 0 !important;
+    margin-bottom: 16px !important;
+}
+
+#addEmployeeForm {
+    padding: 0 0 16px 0 !important;
+}
+
+} /* End of max-width: 1023px media query */
+
+/* --- Table & Desktop Breakpoints --- */
+@media (min-width: 1024px) {
+    html {
+        font-size: 16px;
+    }
+
+    .bottom-nav-bar {
+        display: none; /* Hide on tablet/desktop */
+    }
+
+    #mobileMenuBtn {
+        display: none !important;
+    }
+
+    .sidebar {
+        transform: translateX(0); /* Always show */
+        width: 260px;
+        box-shadow: none;
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.5);
-        backdrop-filter: blur(4px);
-        z-index: 999;
-        /* Behind sidebar (1000) */
-        opacity: 0;
-        transition: opacity 0.3s ease;
     }
 
-    .sidebar-overlay.active {
-        display: block;
-        opacity: 1;
+    .main-content {
+        margin-left: 260px !important;
+        padding: 32px;
+        padding-bottom: 32px;
+    }
+
+    .section-header {
+        flex-direction: row;
+        align-items: center !important;
+        margin-top: 0;
+    }
+    
+    .section-header > div:last-child {
+        width: auto;
+        flex-direction: row;
     }
 }
 
-/* Default state for hamburger - Hidden on Desktop */
-#mobileMenuBtn {
-    display: none;
+@media (min-width: 1024px) {
+    .main-content {
+        padding: 40px; /* More spacing for desktop */
+    }
+}
+
+@media (min-width: 1440px) {
+    .main-content {
+        max-width: 1600px; /* Prevent excessive stretch */
+        margin: 0 auto !important; /* Center content on huge screens */
+        margin-left: 260px !important;
+    }
+}
+
+/* Animations & Empty States */
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    text-align: center;
+    color: var(--text-dim);
+}
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    color: var(--glass-border);
+}
+
+/* Skeleton Loading */
+.skeleton {
+    background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+    background-size: 200% 100%;
+    animation: skeletonLoading 1.5s infinite;
+    border-radius: 4px;
+}
+[data-theme="light"] .skeleton {
+    background: linear-gradient(90deg, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.05) 75%);
+    background-size: 200% 100%;
+}
+
+@keyframes skeletonLoading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Toast Notifications */
+.toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.toast {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.toast.success i { color: #10b981; }
+.toast.error i { color: #ef4444; }
+.toast.info i { color: #3b82f6; }
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOutFast {
+    to { opacity: 0; transform: translateY(-10px); }
 }
